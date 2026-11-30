@@ -201,7 +201,7 @@ end
 
 function H(cT, w, sw::SOE)
     (; ϖN, ϖT , α, η) = sw.pars
-	H = (α/w * ϖN / ϖT)^(1/(1+α*η)) * cT^(1+η)
+	H = (α/w * ϖN / ϖT)^(1/(1+α*η)) * cT^((1+η)/(1+α*η))
 end
 
 function find_w(cT, wbar, sw)
@@ -231,7 +231,7 @@ function diff_pN(pNv, C, yT, sw::SOE)
 
 	pCv = price_index(pNv, sw)
 
-	cT = C * ϖT * (pCv)^η      # cᵢ = ϖᵢ (pᵢ/p)^(-η) C
+	cT = C * (ϖT * pCv)^(1/(1+η))
 
 	yN, weqm = find_w(cT, wbar, sw)
 
