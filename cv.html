@@ -30,8 +30,7 @@
           } catch (error) {}
         }
         if (!theme) {
-          const hour = new Date().getHours();
-          theme = hour >= 7 && hour < 19 ? "light" : "dark";
+          theme = "dark";
         }
         document.documentElement.setAttribute("data-theme", theme);
       })();

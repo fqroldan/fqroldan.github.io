@@ -3,11 +3,6 @@ const THEME_STORAGE_KEY = "site_theme";
 const MOON_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>';
 const SUN_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"/></svg>';
 
-const getTimeBasedTheme = () => {
-  const hour = new Date().getHours();
-  return hour >= 7 && hour < 19 ? "light" : "dark";
-};
-
 const readThemePreference = () => {
   try {
     const theme = window.localStorage.getItem(THEME_STORAGE_KEY);
@@ -67,7 +62,7 @@ const initThemeToggle = () => {
   toggleButton.type = "button";
   toggleButton.className = "theme-toggle";
 
-  const initialTheme = readThemePreference() || getTimeBasedTheme();
+  const initialTheme = readThemePreference() || "dark";
   applyTheme(initialTheme);
 
   toggleButton.addEventListener("click", () => {
