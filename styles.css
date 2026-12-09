@@ -276,6 +276,22 @@ body[data-page="submission"] .submission-grid > * {
   object-fit: contain;
 }
 
+.talk-map {
+  margin: 20px 0 0;
+}
+
+.talk-map-link {
+  display: block;
+}
+
+.talk-map-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+  border-radius: 8px;
+}
+
 h2 {
   color: var(--ink);
   font-family: "Source Serif 4", "Times New Roman", serif;
@@ -583,6 +599,10 @@ button:hover,
 .button-link:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 18px rgba(18, 20, 23, 0.15);
+}
+
+.cv-download:hover {
+  transform: none;
 }
 
 .cta-row {

@@ -56,6 +56,16 @@ const initThemeToggle = () => {
         ? "data/images/portrait_dark2.svg"
         : "data/images/portrait2.svg";
     }
+
+    const talkMap = document.querySelector(".talk-map-preview");
+    const talkMapLink = document.querySelector(".talk-map-link");
+    if (talkMap && talkMapLink) {
+      const palette = theme === "dark" ? "night" : "classic";
+      const path = `data/images/talk-map-${palette}`;
+      talkMap.srcset = `${path}-1200.webp 1200w, ${path}-2400.webp 2400w`;
+      talkMap.src = `${path}-1200.webp`;
+      talkMapLink.href = `${path}.png`;
+    }
   };
 
   const toggleButton = document.createElement("button");
