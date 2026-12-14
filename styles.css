@@ -456,7 +456,7 @@ button,
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: box-shadow 0.2s ease;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -597,12 +597,7 @@ iframe {
 
 button:hover,
 .button-link:hover {
-  transform: translateY(-4px);
   box-shadow: 0 8px 18px rgba(18, 20, 23, 0.15);
-}
-
-.cv-download:hover {
-  transform: none;
 }
 
 .cta-row {
